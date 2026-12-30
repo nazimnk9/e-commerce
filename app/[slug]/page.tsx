@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import rawPageIndex from "@/lib/page-index.json";
 import type { PageMeta } from "@/lib/types";
+import DashboardOrders from "@/components/shop/DashboardOrders";
 
 const pageIndex = rawPageIndex as Record<string, PageMeta>;
 
@@ -37,6 +38,7 @@ export default async function ThemePage({ params }: { params: Promise<{ slug: st
   return (
     <main className="theme-page">
       <div dangerouslySetInnerHTML={{ __html: body }} />
+      {slug === "dashboard" ? <DashboardOrders /> : null}
     </main>
   );
 }

@@ -1,4 +1,11 @@
+"use client";
+
+import { money } from "@/lib/shop/pricing";
+import { cartItems, useShop } from "@/lib/shop/store";
+
 export default function AddToCartModal() {
+  const shop = useShop();
+  const item = cartItems([{ productId: shop?.lastAdded ?? 1, qty: 1 }])[0];
   return (
     <div className="modal fade theme-modal-2 addtocart-modal" id="addtocart" tabIndex={-1}>
       <div className="modal-dialog modal-dialog-centered">
@@ -10,11 +17,11 @@ export default function AddToCartModal() {
             <h3 className="modal-title">Added to cart</h3>
             <div className="row g-3 align-items-center">
               <div className="col-4">
-                <img src="/assets/images/gradient/product/1.jpg" alt="" className="img-fluid" />
+                <img src={item.image} alt="" className="img-fluid" />
               </div>
               <div className="col-8">
-                <h4>Denim Backpack</h4>
-                <h5 className="price">$20.55</h5>
+                <h4>{item.name}</h4>
+                <h5 className="price">{money(item.price)}</h5>
                 <p className="mb-0">Available for immediate dispatch.</p>
               </div>
             </div>

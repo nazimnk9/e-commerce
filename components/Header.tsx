@@ -275,6 +275,8 @@ export default function Header() {
                                 <li><a href="/profile">profile</a></li>
                                 <li><a href="/checkout">checkout</a></li>
                                 <li><a href="/order-success">order success</a></li>
+                                <li><a href="/orders">my orders</a></li>
+                                <li><a href="/admin/orders">manage orders</a></li>
                                 <li>
                                   <a href="/order-tracking">
                                     order tracking<span className="new-tag">new</span>

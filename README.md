@@ -85,6 +85,23 @@ next.config.ts           typed Next.js config
 public/assets/           theme CSS, JS, images, fonts (local copies)
 ```
 
+## Order operations
+
+| Route | Purpose |
+| --- | --- |
+| `/cart`, `/checkout`, `/payment` | cart, address/delivery/coupon/payment, test payment gateway |
+| `/order-success`, `/order-tracking` | confirmation, status timeline, lookup by order number + phone |
+| `/orders`, `/orders/[id]` | order history, details, re-order |
+| `/orders/[id]/invoice`, `/cancel`, `/return`, `/review` | printable invoice, cancellation, return request, reviews |
+| `/admin/orders`, `/admin/orders/[id]` | confirm, pack, ship, deliver, handle returns and refunds |
+
+Status rules are in `lib/shop/orders.ts`, pricing in `lib/shop/pricing.ts`.
+
+**Before real use:** data lives in the browser's `localStorage` (`lib/shop/store.ts`),
+`/admin` has no authentication and the payment page only simulates a gateway.
+Replace the store with a server API that enforces the same rules and recalculates
+prices, protect the admin routes, and integrate a real payment provider.
+
 ## How the imported pages work
 
 Each route in `content/pages` is the original page's body with the shared header
@@ -98,7 +115,7 @@ ready, so demo-specific interactions keep working without affecting other pages.
 
 - This is a front-end template reproduction: forms (newsletter, checkout, login)
   are UI only and post to the same endpoints/actions as the original demo.
-- Product/cart data is demo data held in React state; there is no backend.
+- Product data is demo data; cart and orders are stored in the browser. There is no backend.
 - Theme assets (CSS, images, icons, copy) belong to **Pixelstrap / Multikart**.
   Use them under a valid ThemeForest licence for production.
 - The preview-only "Buy @ 30% OFF" badge links to the Pixelstrap portfolio and can

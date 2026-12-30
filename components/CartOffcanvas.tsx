@@ -1,58 +1,48 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
-import type { CartItem } from "@/lib/types";
-
-const initialItems: CartItem[] = [
-  { key: "couture-edge", name: "Couture Edge", price: 6.74, qty: 1, image: "/assets/images/fashion-1/product/5.jpg", editable: true },
-  { key: "classic-jacket", name: "Classic Jacket", price: 7.84, qty: 1, image: "/assets/images/fashion-1/product/13.jpg", editable: false },
-  { key: "urban-chic", name: "Urban Chic", price: 3.84, qty: 2, image: "/assets/images/fashion-1/product/12.jpg", editable: false },
-];
+import { useEffect, type MouseEvent } from "react";
+import { findItem } from "@/lib/shop/catalogue";
+import { FREE_SHIPPING_FROM, money } from "@/lib/shop/pricing";
+import { cartItems, clearCart as emptyCart, setQty, useShop } from "@/lib/shop/store";
 
 export default function CartOffcanvas() {
-  const [items, setItems] = useState<CartItem[]>(initialItems);
-  const [subTotal, setSubTotal] = useState(36.74);
+  const shop = useShop();
+  const items = cartItems(shop?.cart ?? []).map((item, index) => ({ ...item, key: item.productId, editable: index === 0 }));
+  const count = items.reduce((total, item) => total + item.qty, 0);
+  const subTotal = items.reduce((total, item) => total + item.price * item.qty, 0);
+  const remaining = Math.max(0, FREE_SHIPPING_FROM - subTotal);
 
   useEffect(() => {
-    const count = items.reduce((total, item) => total + item.qty, 0);
     document.querySelectorAll(".cart_qty_cls").forEach((node) => {
       node.textContent = String(count);
     });
-  }, [items]);
+  }, [count]);
 
-  const changeQty = (key: string, amount: number): void => {
-    setItems((current) =>
-      current.map((item) => (item.key === key ? { ...item, qty: Math.max(1, item.qty + amount) } : item))
-    );
-    const next = items.map((item) => (item.key === key ? { ...item, qty: Math.max(1, item.qty + amount) } : item));
-    setSubTotal(next.reduce((total, item) => total + item.price * item.qty, 0));
+  const changeQty = (key: number, amount: number): void => {
+    const item = items.find((entry) => entry.key === key);
+    if (item) setQty(key, Math.max(1, item.qty + amount));
   };
 
-  const removeItem = (key: string): void => {
-    const next = items.filter((item) => item.key !== key);
-    setItems(next);
-    setSubTotal(next.reduce((total, item) => total + item.price * item.qty, 0));
-  };
+  const removeItem = (key: number): void => setQty(key, 0);
 
   const clearCart = (event: MouseEvent<HTMLAnchorElement>): void => {
     event.preventDefault();
-    setItems([]);
-    setSubTotal(0);
+    emptyCart();
   };
 
   return (
     <div className="offcanvas offcanvas-end cart-offcanvas" tabIndex={-1} id="cartOffcanvas">
       <div className="offcanvas-header">
-        <h3 className="offcanvas-title">My Cart ({items.reduce((total, item) => total + item.qty, 0)})</h3>
+        <h3 className="offcanvas-title">My Cart ({count})</h3>
         <button type="button" className="btn-close" data-bs-dismiss="offcanvas">
           <i className="ri-close-line"></i>
         </button>
       </div>
       <div className="offcanvas-body">
         <div className="pre-text-box">
-          <p>spend $20.96 More And Enjoy Free Shipping!</p>
+          <p>{remaining ? `spend ${money(remaining)} More And Enjoy Free Shipping!` : "You Get Free Shipping!"}</p>
           <div className="progress" role="progressbar">
-            <div className="progress-bar progress-bar-striped progress-bar-animated" style={{ width: "58.08%" }}>
+            <div className="progress-bar progress-bar-striped progress-bar-animated" style={{ width: `${Math.min(100, (subTotal / FREE_SHIPPING_FROM) * 100)}%` }}>
               <i className="ri-truck-line"></i>
             </div>
           </div>
@@ -69,16 +59,16 @@ export default function CartOffcanvas() {
             {items.map((item) => (
               <li key={item.key}>
                 <div className="media">
-                  <a href={`/product/${item.key}`}>
+                  <a href={findItem(item.key)?.href}>
                     <img src={item.image} className="img-fluid" alt={item.name} />
                   </a>
                   <div className="media-body">
-                    <a href={`/product/${item.key}`}>
+                    <a href={findItem(item.key)?.href}>
                       <h4>{item.name}</h4>
                     </a>
                     <h4 className="quantity">
                       <span>
-                        {item.qty} x ${item.price.toFixed(2)}
+                        {item.qty} x {money(item.price)}
                       </span>
                     </h4>
                     <div className="qty-box">
@@ -86,7 +76,7 @@ export default function CartOffcanvas() {
                         <button className="btn qty-btn-minus" onClick={() => changeQty(item.key, -1)}>
                           <i className="ri-subtract-line"></i>
                         </button>
-                        <input type="number" readOnly name="qty" className="form-control input-qty" value={item.qty} />
+                        <input key={item.qty} type="number" readOnly name="qty" className="form-control input-qty" value={item.qty} />
                         <button className="btn qty-btn-plus" onClick={() => changeQty(item.key, 1)}>
                           <i className="ri-add-line"></i>
                         </button>
@@ -112,7 +102,7 @@ export default function CartOffcanvas() {
             <li>
               <div className="total">
                 <h5>
-                  Sub Total : <span>${subTotal.toFixed(2)}</span>
+                  Sub Total : <span>{money(subTotal)}</span>
                 </h5>
               </div>
             </li>
