@@ -156,13 +156,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
                         <button
                           className="btn btn-animation btn-solid hover-solid scroll-button"
                           type="button"
+                          data-add-to-cart={product.id}
                           data-bs-toggle="offcanvas"
                           data-bs-target="#cartOffcanvas"
                         >
                           <i className="ri-shopping-cart-line me-1"></i>
                           Add to cart
                         </button>
-                        <a href="/checkout" className="btn btn-solid buy-button">
+                        <a href="/checkout" data-add-to-cart={product.id} className="btn btn-solid buy-button">
                           Buy Now
                         </a>
                       </div>

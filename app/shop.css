@@ -1,0 +1,173 @@
+/* Only what the theme has no style for: status timeline, invoice print. */
+
+.mk-headline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: #222;
+}
+
+.mk-headline i {
+  font-size: 22px;
+  color: var(--theme-color);
+}
+
+.mk-subtitle {
+  margin: 28px 0 18px;
+  padding-top: 20px;
+  border-top: 1px dashed #ddd;
+  font-weight: 600;
+}
+
+.mk-timeline {
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.mk-timeline li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  text-align: center;
+}
+
+/* connector from the previous dot to this one */
+.mk-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  right: calc(50% + 22px);
+  width: calc(100% - 44px);
+  height: 3px;
+  border-radius: 3px;
+  background: #e2e2e2;
+}
+
+.mk-timeline li:first-child::before {
+  display: none;
+}
+
+.mk-timeline li.done::before,
+.mk-timeline li.current::before {
+  background: var(--theme-color);
+}
+
+.mk-timeline li.failed::before {
+  background: #dc3545;
+}
+
+.mk-dot {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #e2e2e2;
+  background: #fff;
+  color: #aaa;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.mk-timeline .done .mk-dot {
+  border-color: var(--theme-color);
+  background: var(--theme-color);
+  color: #fff;
+}
+
+.mk-timeline .current .mk-dot {
+  border-color: var(--theme-color);
+  color: var(--theme-color);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--theme-color) 18%, transparent);
+}
+
+.mk-timeline .failed .mk-dot {
+  border-color: #dc3545;
+  background: #dc3545;
+  color: #fff;
+}
+
+.mk-timeline strong {
+  display: block;
+  font-size: 13px;
+  color: #222;
+}
+
+.mk-timeline .todo strong {
+  color: #999;
+  font-weight: 500;
+}
+
+.mk-timeline small {
+  display: block;
+  font-size: 12px;
+  color: #888;
+}
+
+.mk-history-toggle {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.mk-history-toggle summary {
+  cursor: pointer;
+  color: var(--theme-color);
+  font-weight: 600;
+}
+
+.mk-history-toggle table {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.mk-stars {
+  color: #e8a200;
+  font-size: 20px;
+}
+
+@media (max-width: 767px) {
+  .mk-timeline {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .mk-timeline li {
+    flex-direction: row;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .mk-timeline li::before {
+    top: -22px;
+    right: auto;
+    left: 20px;
+    width: 3px;
+    height: 22px;
+  }
+}
+
+@media print {
+  body:has(.mk-invoice) * {
+    visibility: hidden;
+  }
+
+  body:has(.mk-invoice) .mk-invoice,
+  body:has(.mk-invoice) .mk-invoice * {
+    visibility: visible;
+  }
+
+  body:has(.mk-invoice) .mk-invoice {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

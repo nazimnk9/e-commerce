@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./shop.css";
+import CartBridge from "@/components/shop/CartBridge";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Overlays from "@/components/Overlays";
@@ -57,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <SubscribeBox />
         <Overlays />
+        <CartBridge />
         <ThemeSettings />
         <PreviewBadge />
         <TapTop />

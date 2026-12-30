@@ -19,7 +19,7 @@ export default function ProductBox({ product }: { product: Product }) {
           <img src={product.image} className="img-fluid blur-up lazyload bg-img" alt="" />
         </a>
         <div className="cart-box cart-box-bottom">
-          <button data-bs-toggle="modal" data-bs-target="#addtocart" title="Add to cart">
+          <button data-add-to-cart={product.id} data-bs-toggle="modal" data-bs-target="#addtocart" title="Add to cart">
             <i className="ri-shopping-cart-line"></i>
           </button>
           <a href="#!" title="Add to Wishlist">
